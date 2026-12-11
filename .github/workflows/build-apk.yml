@@ -44,30 +44,6 @@ jobs:
           ls -lh android/app/build/outputs/apk/debug/
           unzip -l android/app/build/outputs/apk/debug/*.apk | sed -n '1,40p'
 
-      # Exposes the APK bytes as check-run output text so they can be fetched
-      # back through api.github.com (artifact downloads redirect to hosts that
-      # some sandboxed environments block). Harmless otherwise.
-      - name: Expose APK payload via check-runs
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          APK=$(ls android/app/build/outputs/apk/debug/*.apk)
-          B64=$(base64 -w0 "$APK")
-          i=0
-          while [ -n "$B64" ]; do
-            chunk="${B64:0:60000}"
-            B64="${B64:60000}"
-            jq -n --arg sha "$GITHUB_SHA" --arg name "apk-payload-$i" \
-                  --arg title "APK payload chunk $i" \
-                  --arg summary "APK_B64_$i:$chunk" \
-                  '{name:$name, head_sha:$sha, status:"completed",
-                    conclusion:"success",
-                    output:{title:$title, summary:$summary}}' \
-              | gh api -X POST "repos/$GITHUB_REPOSITORY/check-runs" --input - > /dev/null
-            i=$((i + 1))
-          done
-          echo "Wrote $i payload chunk(s)"
-
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
