@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Rounded dark tile -->
+    <path
+        android:fillColor="#050814"
+        android:pathData="M6,0 H42 A6,6 0 0 1 48,6 V42 A6,6 0 0 1 42,48 H6 A6,6 0 0 1 0,42 V6 A6,6 0 0 1 6,0 Z" />
+    <!-- Cyan star -->
+    <path
+        android:fillColor="#73E6F7"
+        android:pathData="M24.00,5.50 L28.70,18.03 L42.07,18.63 L31.61,26.97 L35.17,39.87 L24.00,32.50 L12.83,39.87 L16.39,26.97 L5.93,18.63 L19.30,18.03 Z" />
+</vector>
